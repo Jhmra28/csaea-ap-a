@@ -99,14 +99,15 @@ public class ReadFiles {
      * Tools:   next(), nextInt(), max tracking, a variable to remember the best name
      */
 
-        public void String topStudent(String filename) throws IOException {
+        public static String topStudent(String filename) throws IOException {
             Scanner s = new Scanner(new File(filename));
 
             String topStudent = "";
             int maxScore = 0;
+            String student = s.next();
 
             while (s.hasNext()) {
-                String student = s.next()
+                
                 int score = s.nextInt();
                 if (score > maxScore) {
                     topStudent = student;
@@ -120,7 +121,7 @@ public class ReadFiles {
         public static void printRecords(String filename) throws IOException {
             Scanner s = new Scanner(new File(filename));
             while (s.hasNext()) {
-                String line - s.nextLine(); // store whole line as 1 string "Ada 91"
+                String line = s.nextLine(); // store whole line as 1 string "Ada 91"
                 String[] parts = line.split(" "); // split at each space .split(" ");
             
                 String name = parts[0]; 
@@ -145,7 +146,7 @@ public class ReadFiles {
 
         }
         public static double averageScore(ArrayList<Integer> scores) {
-            int sum = 0
+            int sum = 0;
             for (int score : scores) {
                 sum += score;
             }
@@ -162,7 +163,7 @@ public class ReadFiles {
      */
         public static ArrayList<String> passing(String filename, int cutoff) throws IOException {
             ArrayList<String> names = new ArrayList<>();
-            Scanner s = new Scanner(new File(filename)
+            Scanner s = new Scanner(new File(filename));
             while (s.hasNext()) {
                 String name = s.next();
                 int score = s.nextInt();
@@ -171,7 +172,47 @@ public class ReadFiles {
                 }
             }
             s.close();
+            System.out.println(names);
             return names;
+        }
+
+
+        // Challenge with John and Nate 
+        public static double receiptTotal(String filename) throws IOException {
+            Scanner s = new Scanner(new File(filename));
+            double total = 0.0;
+            while (s.hasNext()) {
+                String item = s.next();  
+                double cost = s.nextDouble();
+                int quantity = s.nextInt();
+
+                total += (quantity*cost);
+                
+            }
+
+            s.close();
+            System.out.println(total);
+            return total;
+
+        }
+
+        public static ArrayList<String> deadParts(String filename, String category) throws IOException {
+            Scanner s = new Scanner(new File(filename));
+            ArrayList<String> dead = new ArrayList<>();
+            while (s.hasNext()) {
+                String item = s.next();
+                String type = s.next();
+                boolean alive = s.nextBoolean();
+                if (type.equals(category) && alive == false)
+                    dead.add(item);
+                if (alive)
+                    System.out.println(item+" ["+type+"] OK");
+                else 
+                    System.out.println(item+" ["+type+"] DEAD");
+            }
+            s.close();
+            System.out.println(dead);
+            return dead;
         }
 
 }
